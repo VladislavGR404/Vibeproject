@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Порог — места для жизни</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-state="hero">
+
+<div class="bg" aria-hidden="true">
+  <img src="assets/hero-garden.jpg" alt="">
+</div>
+
+<main class="stage">
+
+  <a class="logo" href="#hero" data-goto="hero">Порог</a>
+
+  <section class="hero">
+    <h1 class="hero__title">Места для жизни.<br>Связи с окружающим.</h1>
+    <p class="hero__text">Проектируем дома, интерьеры и общественные пространства. Работаем со светом, материалом и переходами между внутренним и внешним.</p>
+  </section>
+
+  <nav class="menu" aria-label="Главное меню">
+    <a href="#projects">Проекты<span class="menu__count" aria-hidden="true">12</span></a>
+    <a href="#hero">Бюро</a>
+    <a href="#hero">Подход</a>
+    <a href="#hero">Контакты</a>
+    <a href="#hero">Назад</a>
+  </nav>
+  <div class="menu-return-zone" aria-hidden="true"></div>
+
+  <div class="head" aria-hidden="true">
+    <span class="head__title">Проекты</span>
+    <span class="head__count">12</span>
+  </div>
+
+  <div class="projects projects--list">
+
+    <a class="proj" href="#detail">
+      <span class="proj__year">2024</span>
+      <span class="proj__body">
+        <span class="proj__name">Дом с мастерской</span>
+        <span class="proj__meta">Частный дом · Лёвен</span>
+      </span>
+      <span class="proj__preview"><img src="assets/interior.jpg" alt=""></span>
+    </a>
+
+    <a class="proj" href="#detail">
+      <span class="proj__year">2024</span>
+      <span class="proj__body">
+        <span class="proj__name">Дом с мастерской</span>
+        <span class="proj__meta">Частный дом · Лёвен</span>
+      </span>
+      <span class="proj__preview"><img src="assets/interior.jpg" alt=""></span>
+    </a>
+
+    <a class="proj" href="#detail">
+      <span class="proj__year">2023</span>
+      <span class="proj__body">
+        <span class="proj__name">Квартира над площадью</span>
+        <span class="proj__meta">Интерьер · Антверпен</span>
+      </span>
+      <span class="proj__preview"><img src="assets/interior.jpg" alt=""></span>
+    </a>
+
+    <a class="proj" href="#detail">
+      <span class="proj__year">2024</span>
+      <span class="proj__body">
+        <span class="proj__name">Дом у канала</span>
+        <span class="proj__meta">Частный дом · Гент</span>
+      </span>
+      <span class="proj__preview"><img src="assets/interior.jpg" alt=""></span>
+    </a>
+
+    <a class="proj proj--active" href="#detail">
+      <span class="proj__year">2025</span>
+      <span class="proj__body">
+        <span class="proj__name">Дом вокруг сада</span>
+        <span class="proj__meta">Частный дом · Мол</span>
+      </span>
+      <span class="proj__preview"><img src="assets/interior.jpg" alt=""></span>
+    </a>
+
+    <a class="proj" href="#detail">
+      <span class="proj__year">2025</span>
+      <span class="proj__body">
+        <span class="proj__name">Библиотека квартала</span>
+        <span class="proj__meta">Общественное пространство · Мехелен</span>
+      </span>
+      <span class="proj__preview"><img src="assets/interior.jpg" alt=""></span>
+    </a>
+
+    <a class="proj" href="#detail">
+      <span class="proj__year">2024</span>
+      <span class="proj__body">
+        <span class="proj__name">Школа у парка</span>
+        <span class="proj__meta">Образование · Тюрнхаут</span>
+      </span>
+      <span class="proj__preview"><img src="assets/interior.jpg" alt=""></span>
+    </a>
+
+    <a class="proj" href="#detail">
+      <span class="proj__year">2023</span>
+      <span class="proj__body">
+        <span class="proj__name">Мастерские во дворе</span>
+        <span class="proj__meta">Рабочее пространство · Брюгге</span>
+      </span>
+      <span class="proj__preview"><img src="assets/interior.jpg" alt=""></span>
+    </a>
+
+    <a class="proj" href="#detail">
+      <span class="proj__year">2025</span>
+      <span class="proj__body">
+        <span class="proj__name">Павильон встреч</span>
+        <span class="proj__meta">Общественное пространство · Хасселт</span>
+      </span>
+      <span class="proj__preview"><img src="assets/interior.jpg" alt=""></span>
+    </a>
+
+  </div>
+
+  <div class="projects projects--detail">
+
+    <a class="proj" href="#detail">
+      <span class="proj__year">2025</span>
+      <span class="proj__body">
+        <span class="proj__name">Дом у канала</span>
+        <span class="proj__meta">Частный дом · Гент</span>
+      </span>
+    </a>
+
+    <a class="proj proj--active" href="#detail">
+      <span class="proj__year">2025</span>
+      <span class="proj__body">
+        <span class="proj__name">Дом вокруг сада</span>
+        <span class="proj__meta">Частный дом · Мол</span>
+      </span>
+    </a>
+
+    <a class="proj" href="#detail">
+      <span class="proj__year">2024</span>
+      <span class="proj__body">
+        <span class="proj__name">Библиотека квартала</span>
+        <span class="proj__meta">Общественное пространство · Мехелен</span>
+      </span>
+    </a>
+
+  </div>
+
+  <img class="detail-img" src="assets/interior.jpg" alt="Дом вокруг сада — гостиная с видом на сад">
+
+</main>
+
+<div class="cursor" aria-hidden="true">
+  <span class="cursor__dot"></span>
+  <span class="cursor__label">Открыть меню</span>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

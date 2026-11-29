@@ -1,0 +1,853 @@
+/* ============================================================
+   ПОРОГ — сайт бюро
+   Макет: Figma «3. Типографика и верстка» / страница «Сайт»
+   Все размеры заданы в единицах макета 1920×1080 и
+   масштабируются переменной --u.
+   ============================================================ */
+
+@font-face {
+  font-family: "TT Norms Pro";
+  src: url("../assets/fonts/TT_Norms_Pro_Trial_Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TT Norms Pro";
+  src: url("../assets/fonts/TT_Norms_Pro_Trial_ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TT Norms Pro";
+  src: url("../assets/fonts/TT_Norms_Pro_Trial_Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TT Norms Pro";
+  src: url("../assets/fonts/TT_Norms_Pro_Trial_ExtraBlack.ttf") format("truetype");
+  font-weight: 950;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Medeo Sans";
+  src: url("../assets/fonts/MedeoSans-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Medeo Sans";
+  src: url("../assets/fonts/MedeoSans-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 1 единица макета = 1px при ширине 1920 */
+  --u: calc(min(100vw, 177.7778vh) / 1920);
+  --white: #fff;
+  --dim: rgba(255, 255, 255, 0.75);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+html {
+  background: #14150f;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--white);
+  font-family: "Medeo Sans", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none;
+}
+
+/* ---------- фон ---------- */
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+body.is-exiting .bg::after,
+body:not([data-state="hero"]) .bg::after {
+  opacity: 0.4;
+}
+
+/* ---------- сцена ---------- */
+
+.stage {
+  position: relative;
+  z-index: 1;
+  width: calc(1920 * var(--u));
+  height: calc(1080 * var(--u));
+}
+
+/* ---------- логотип ---------- */
+
+.logo {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  color: var(--white);
+  font-family: "TT Norms Pro", Arial, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  /* плавный переход между состояниями hero и остальными */
+  transition:
+    left 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    font-size 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    line-height 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+}
+
+body[data-state="hero"] .logo {
+  left: calc(208 * var(--u));
+  top: calc(541 * var(--u));
+  height: calc(41 * var(--u));
+  font-size: calc(48 * var(--u));
+  line-height: calc(36 * var(--u));
+  opacity: 1;
+}
+
+body:not([data-state="hero"]) .logo {
+  left: calc(15 * var(--u));
+  top: calc(540 * var(--u));
+  font-size: calc(20 * var(--u));
+  line-height: calc(36 * var(--u));
+  opacity: 1;
+}
+
+/* логотип плавно уменьшается и переходит к позиции меню */
+body[data-state="hero"].is-exiting .logo.is-exiting {
+  left: calc(15 * var(--u));
+  top: calc(540 * var(--u));
+  font-size: calc(20 * var(--u));
+  line-height: calc(36 * var(--u));
+  opacity: 1;
+}
+
+/* ---------- первый экран ---------- */
+
+.hero__title {
+  position: absolute;
+  left: calc(431 * var(--u));
+  top: calc(541 * var(--u));
+  width: calc(460 * var(--u));
+  margin: 0;
+  font-family: "Medeo Sans", Arial, sans-serif;
+  font-weight: 900;
+  font-size: calc(40 * var(--u));
+  line-height: calc(35 * var(--u));
+}
+
+.hero__text {
+  position: absolute;
+  left: calc(431 * var(--u));
+  top: calc(622 * var(--u));
+  width: calc(576 * var(--u));
+  margin: 0;
+  font-weight: 300;
+  font-size: calc(18 * var(--u));
+  line-height: calc(21 * var(--u));
+}
+
+/* ---------- меню ---------- */
+
+.menu {
+  position: absolute;
+  left: calc(485 * var(--u));
+  top: calc(540 * var(--u));
+  display: flex;
+  isolation: isolate;
+  flex-direction: column;
+  gap: calc(40 * var(--u));
+  font-family: "TT Norms Pro", Arial, sans-serif;
+  font-weight: 800;
+  font-size: calc(20 * var(--u));
+  line-height: calc(36 * var(--u));
+}
+
+.menu::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: calc(-390 * var(--u));
+  top: -50vh;
+  width: calc(720 * var(--u));
+  height: 100vh;
+  pointer-events: auto;
+}
+
+.menu-return-zone {
+  position: fixed;
+  z-index: 5;
+  left: calc((100vw - 1920 * var(--u)) / 2 + 95 * var(--u));
+  top: calc((100vh - 1080 * var(--u)) / 2 + 540 * var(--u) - 50vh);
+  width: calc(720 * var(--u));
+  height: 100vh;
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body[data-state="projects"] .menu-return-zone {
+    display: block;
+  }
+}
+
+.menu a {
+  position: relative;
+  z-index: 1;
+  color: var(--white);
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(calc(12 * var(--u)));
+  translate: var(--pointer-shift-x, 0px) var(--pointer-shift-y, 0px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.18s ease-out,
+    visibility 0s linear 0.55s;
+}
+
+.menu a[href="#projects"] {
+  position: relative;
+}
+
+.menu__count {
+  position: absolute;
+  left: calc(218 * var(--u));
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.menu a[href="#projects"]:hover .menu__count,
+.menu a[href="#projects"]:focus-visible .menu__count {
+  opacity: 1;
+}
+
+/* ---------- заголовок «Проекты» ---------- */
+
+.head {
+  position: absolute;
+  top: calc(540 * var(--u));
+  font-family: "TT Norms Pro", Arial, sans-serif;
+  font-weight: 950;
+  font-size: calc(20 * var(--u));
+  line-height: calc(36 * var(--u));
+  white-space: nowrap;
+}
+
+body[data-state="projects"] .head {
+  left: calc(480 * var(--u));
+}
+
+body[data-state="detail"] .head {
+  left: calc(240 * var(--u));
+  animation: detail-head-enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes detail-head-enter {
+  from {
+    left: calc(480 * var(--u));
+  }
+  to {
+    left: calc(240 * var(--u));
+  }
+}
+
+.head__count {
+  position: absolute;
+  left: calc(218 * var(--u));
+  top: 0;
+}
+
+/* ---------- список проектов ---------- */
+
+.proj {
+  position: relative;
+  display: block;
+  color: var(--white);
+  text-decoration: none;
+  opacity: 0.75;
+}
+
+.proj--active {
+  opacity: 1;
+}
+
+.proj__year {
+  position: absolute;
+  left: 0;
+  top: calc(5 * var(--u));
+  font-family: "TT Norms Pro", Arial, sans-serif;
+  font-weight: 400;
+  font-size: calc(10 * var(--u));
+  line-height: calc(15 * var(--u));
+}
+
+.proj__body {
+  display: block;
+  margin-left: calc(46 * var(--u));
+}
+
+.proj__name {
+  display: block;
+  font-family: "TT Norms Pro", Arial, sans-serif;
+  font-weight: 900;
+  font-size: calc(20 * var(--u));
+  line-height: calc(20 * var(--u));
+}
+
+.proj__meta {
+  display: block;
+  font-family: "TT Norms Pro", Arial, sans-serif;
+  font-weight: 400;
+  font-size: calc(11 * var(--u));
+  line-height: calc(16.5 * var(--u));
+}
+
+/* превью проекта при наведении */
+.proj__preview {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  left: calc(75vw - (100vw - 1920 * var(--u)) / 2 - 1071 * var(--u));
+  top: calc(-98 * var(--u));
+  width: calc(310 * var(--u));
+  height: calc(207 * var(--u));
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(10 * var(--u))) scale(0.98);
+  transform-origin: left center;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.45s;
+}
+
+.proj__preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.projects--list .proj:hover,
+.projects--list .proj:focus-visible {
+  z-index: 2;
+}
+
+.proj:hover .proj__preview,
+.proj:focus-visible .proj__preview {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  transition-delay: 0s, 0s, 0s;
+}
+
+.proj:hover .proj__preview img,
+.proj:focus-visible .proj__preview img {
+  transform: scale(1);
+}
+
+.projects--list {
+  position: absolute;
+  left: calc(916 * var(--u));
+  top: calc(100 * var(--u));
+  width: calc(298 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(74 * var(--u));
+}
+
+.projects--list::before {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  left: calc((100vw - 1920 * var(--u)) / 2 + 916 * var(--u));
+  top: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: auto;
+}
+
+.projects--list .proj {
+  z-index: 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(
+    var(--project-start-x, 0px),
+    var(--project-start-y, 0px)
+  );
+  translate: var(--pointer-shift-x, 0px) var(--pointer-shift-y, 0px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.18s ease-out,
+    visibility 0s linear 0.55s;
+}
+
+.projects--list.is-preparing .proj {
+  transition: none;
+}
+
+.projects--list.is-entering .proj--active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(0, 0);
+}
+
+.projects--list.is-entering.is-hover-open .proj:not(.proj--active),
+.projects--list:hover .proj:not(.proj--active),
+.projects--list:focus-within .proj:not(.proj--active) {
+  opacity: 0.75;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(0, 0);
+}
+
+.projects--list.is-entering .proj:nth-child(1),
+.projects--list.is-entering .proj:nth-child(9) {
+  transition-delay: 0s, 0s, 0s, 0.55s;
+}
+
+.projects--list.is-entering .proj:nth-child(2),
+.projects--list.is-entering .proj:nth-child(8) {
+  transition-delay: 0.12s, 0.12s, 0s, 0.67s;
+}
+
+.projects--list.is-entering .proj:nth-child(3),
+.projects--list.is-entering .proj:nth-child(7) {
+  transition-delay: 0.24s, 0.24s, 0s, 0.79s;
+}
+
+.projects--list.is-entering .proj:nth-child(4),
+.projects--list.is-entering .proj:nth-child(6) {
+  transition-delay: 0.36s, 0.36s, 0s, 0.91s;
+}
+
+.projects--list.is-entering .proj:nth-child(5) {
+  transition-delay: 0.48s, 0.48s, 0s, 0.48s;
+}
+
+.projects--list.is-entering:hover .proj:nth-child(1),
+.projects--list.is-entering:hover .proj:nth-child(9),
+.projects--list.is-entering.is-hover-open .proj:nth-child(1),
+.projects--list.is-entering.is-hover-open .proj:nth-child(9),
+.projects--list.is-entering:focus-within .proj:nth-child(1),
+.projects--list.is-entering:focus-within .proj:nth-child(9) {
+  transition-delay: 0s, 0s, 0s, 0s;
+}
+
+.projects--list.is-entering:hover .proj:nth-child(2),
+.projects--list.is-entering:hover .proj:nth-child(8),
+.projects--list.is-entering.is-hover-open .proj:nth-child(2),
+.projects--list.is-entering.is-hover-open .proj:nth-child(8),
+.projects--list.is-entering:focus-within .proj:nth-child(2),
+.projects--list.is-entering:focus-within .proj:nth-child(8) {
+  transition-delay: 0.12s, 0.12s, 0s, 0.12s;
+}
+
+.projects--list.is-entering:hover .proj:nth-child(3),
+.projects--list.is-entering:hover .proj:nth-child(7),
+.projects--list.is-entering.is-hover-open .proj:nth-child(3),
+.projects--list.is-entering.is-hover-open .proj:nth-child(7),
+.projects--list.is-entering:focus-within .proj:nth-child(3),
+.projects--list.is-entering:focus-within .proj:nth-child(7) {
+  transition-delay: 0.24s, 0.24s, 0s, 0.24s;
+}
+
+.projects--list.is-entering:hover .proj:nth-child(4),
+.projects--list.is-entering:hover .proj:nth-child(6),
+.projects--list.is-entering.is-hover-open .proj:nth-child(4),
+.projects--list.is-entering.is-hover-open .proj:nth-child(6),
+.projects--list.is-entering:focus-within .proj:nth-child(4),
+.projects--list.is-entering:focus-within .proj:nth-child(6) {
+  transition-delay: 0.36s, 0.36s, 0s, 0.36s;
+}
+
+.projects--list.is-entering.is-exiting .proj {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(
+    var(--project-start-x, 0px),
+    var(--project-start-y, 0px)
+  );
+}
+
+.projects--list.is-entering.is-exiting .proj:nth-child(1),
+.projects--list.is-entering.is-exiting .proj:nth-child(9) {
+  transition-delay: 0.48s, 0.48s, 0s, 1.03s;
+}
+
+.projects--list.is-entering.is-exiting .proj:nth-child(2),
+.projects--list.is-entering.is-exiting .proj:nth-child(8) {
+  transition-delay: 0.36s, 0.36s, 0s, 0.91s;
+}
+
+.projects--list.is-entering.is-exiting .proj:nth-child(3),
+.projects--list.is-entering.is-exiting .proj:nth-child(7) {
+  transition-delay: 0.24s, 0.24s, 0s, 0.79s;
+}
+
+.projects--list.is-entering.is-exiting .proj:nth-child(4),
+.projects--list.is-entering.is-exiting .proj:nth-child(6) {
+  transition-delay: 0.12s, 0.12s, 0s, 0.67s;
+}
+
+.projects--list.is-entering.is-exiting .proj:nth-child(5) {
+  transition-delay: 0s, 0s, 0s, 0.55s;
+}
+
+/* ---------- карточка проекта ---------- */
+
+.projects--detail {
+  position: absolute;
+  left: calc(677 * var(--u));
+  top: 0;
+}
+
+body[data-state="detail"] .projects--detail {
+  animation: detail-list-enter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes detail-list-enter {
+  from {
+    left: calc(916 * var(--u));
+    opacity: 0;
+  }
+  to {
+    left: calc(677 * var(--u));
+    opacity: 1;
+  }
+}
+
+.projects--detail .proj {
+  position: absolute;
+  left: 0;
+  width: calc(430 * var(--u));
+}
+
+.projects--detail .proj__body {
+  margin-left: calc(45 * var(--u));
+}
+
+.projects--detail .proj:nth-child(1) {
+  top: calc(75 * var(--u));
+}
+
+.projects--detail .proj:nth-child(2) {
+  top: calc(539 * var(--u));
+}
+
+.projects--detail .proj:nth-child(3) {
+  top: calc(966 * var(--u));
+}
+
+body[data-state="detail"] .projects--detail .proj:nth-child(1) {
+  animation: detail-previous-enter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+body[data-state="detail"] .projects--detail .proj:nth-child(2) {
+  animation: detail-selected-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body[data-state="detail"] .projects--detail .proj:nth-child(3) {
+  animation: detail-next-enter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+@keyframes detail-previous-enter {
+  from {
+    opacity: 0;
+    transform: translateY(calc(464 * var(--u)));
+  }
+  to {
+    opacity: 0.75;
+    transform: translateY(0);
+  }
+}
+
+@keyframes detail-selected-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes detail-next-enter {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-427 * var(--u)));
+  }
+  to {
+    opacity: 0.75;
+    transform: translateY(0);
+  }
+}
+
+.detail-img {
+  position: absolute;
+  left: calc(960 * var(--u));
+  top: calc(208 * var(--u));
+  width: calc(961 * var(--u));
+  height: calc(640 * var(--u));
+  object-fit: cover;
+}
+
+.detail-img.is-transitioning {
+  opacity: 0;
+}
+
+.detail-transition-image {
+  position: fixed;
+  z-index: 40;
+  object-fit: cover;
+  transform-origin: top left;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-state="detail"] .head,
+  body[data-state="detail"] .projects--detail,
+  body[data-state="detail"] .projects--detail .proj,
+  body[data-state="detail"] .detail-img {
+    animation: none;
+  }
+}
+
+/* ---------- курсор ---------- */
+
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  display: none;
+  width: calc(103 * var(--u));
+  pointer-events: none;
+  transform: translate(-50%, calc(-5.5 * var(--u)));
+}
+
+html.has-custom-cursor .cursor {
+  display: block;
+}
+
+.cursor__dot {
+  display: block;
+  width: calc(11 * var(--u));
+  height: calc(11 * var(--u));
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow:
+    0 0 calc(0.5 * var(--u)) var(--white),
+    0 0 calc(1 * var(--u)) var(--white),
+    0 0 calc(3.4 * var(--u)) var(--white),
+    0 0 calc(6.8 * var(--u)) var(--white),
+    0 0 calc(11.7 * var(--u)) var(--white),
+    0 0 calc(20.5 * var(--u)) var(--white);
+}
+
+.cursor__label {
+  display: block;
+  margin-top: calc(7 * var(--u));
+  font-weight: 300;
+  font-size: calc(10 * var(--u));
+  line-height: calc(12 * var(--u));
+  text-align: center;
+  white-space: nowrap;
+}
+
+body:not([data-state="hero"]) .cursor__label {
+  display: none;
+}
+
+@media (hover: none) {
+  .cursor {
+    display: none !important;
+  }
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: auto;
+  }
+}
+
+/* ---------- состояния ---------- */
+
+/* первый экран: меню скрыто, пока показывается hero */
+body[data-state="hero"] .menu,
+body[data-state="hero"] .head,
+body[data-state="hero"] .projects,
+body[data-state="hero"] .detail-img {
+  display: none;
+}
+
+body[data-state="hero"].is-exiting .hero__title,
+body[data-state="hero"].is-exiting .hero__text {
+  opacity: 0;
+  transform: scale(0);
+}
+
+/* заголовок и текст сжимаются до нуля, а не исчезают мгновенно */
+.hero__title,
+.hero__text {
+  transform: scale(1);
+  transform-origin: left center;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* меню: hero, проекты и заголовок скрыты */
+body[data-state="menu"] .hero,
+body[data-state="menu"] .projects,
+body[data-state="menu"] .detail-img {
+  display: none;
+}
+
+body[data-state="menu"] .head {
+  display: none;
+}
+
+body[data-state="menu"] .menu {
+  display: flex;
+}
+
+body[data-state="menu"] .menu a {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition-delay: 0s, 0s, 0s, 0s;
+}
+
+body[data-state="menu"] .menu.is-entering a {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(calc(12 * var(--u)));
+}
+
+body[data-state="menu"] .menu.is-entering.is-entered a {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+body[data-state="menu"] .menu.is-entering a:nth-child(2) {
+  transition-delay: 0.12s, 0.12s, 0s, 0.12s;
+}
+
+body[data-state="menu"] .menu.is-entering a:nth-child(3) {
+  transition-delay: 0.24s, 0.24s, 0s, 0.24s;
+}
+
+body[data-state="menu"] .menu.is-entering a:nth-child(4) {
+  transition-delay: 0.36s, 0.36s, 0s, 0.36s;
+}
+
+body[data-state="menu"] .menu.is-entering a:nth-child(5) {
+  transition-delay: 0.48s, 0.48s, 0s, 0.48s;
+}
+
+body[data-state="menu"] .menu.is-entering.is-focused a {
+  transition-duration: 0.3s, 0.32s, 0.18s, 0s;
+  transition-delay: 0s, 0s, 0s, 0.32s;
+}
+
+body[data-state="menu"] .menu.is-focused a:not(.is-active) {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(calc(-12 * var(--u)));
+  pointer-events: none;
+}
+
+body[data-state="menu"] .menu.is-focused a.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition-delay: 0s, 0s, 0s, 0s;
+}
+
+body[data-state="projects"] .hero,
+body[data-state="projects"] .menu,
+body[data-state="projects"] .projects--detail,
+body[data-state="projects"] .detail-img {
+  display: none;
+}
+
+body[data-state="detail"] .hero,
+body[data-state="detail"] .menu,
+body[data-state="detail"] .projects--list {
+  display: none;
+}
+
