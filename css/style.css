@@ -358,34 +358,38 @@ body[data-state="detail"] .head {
   line-height: calc(16.5 * var(--u));
 }
 
-/* превью проекта при наведении */
+/* превью выбранного проекта */
 .proj__preview {
-  display: block;
+  display: none;
+}
+
+.project-preview {
   position: absolute;
-  z-index: 1;
-  left: calc(75vw - (100vw - 1920 * var(--u)) / 2 - 1071 * var(--u));
-  top: calc(-98 * var(--u));
+  z-index: 4;
+  left: calc(75vw - (100vw - 1920 * var(--u)) / 2 - 155 * var(--u));
+  top: calc(442 * var(--u));
   width: calc(310 * var(--u));
   height: calc(207 * var(--u));
   overflow: hidden;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(calc(10 * var(--u))) scale(0.98);
-  transform-origin: left center;
   pointer-events: none;
   transition:
-    opacity 0.3s ease,
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 0.45s;
+    opacity 0.22s ease,
+    visibility 0s linear 0.22s;
 }
 
-.proj__preview img {
+.project-preview.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.project-preview img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.04);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .projects--list .proj:hover,
@@ -393,27 +397,14 @@ body[data-state="detail"] .head {
   z-index: 2;
 }
 
-.proj:hover .proj__preview,
-.proj:focus-visible .proj__preview {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0) scale(1);
-  transition-delay: 0s, 0s, 0s;
-}
-
-.proj:hover .proj__preview img,
-.proj:focus-visible .proj__preview img {
-  transform: scale(1);
-}
-
 .projects--list {
   position: absolute;
   left: calc(916 * var(--u));
-  top: calc(100 * var(--u));
+  top: 50%;
   width: calc(298 * var(--u));
-  display: flex;
-  flex-direction: column;
   gap: calc(74 * var(--u));
+  transform: translateY(var(--project-list-shift-y, 0px));
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .projects--list::before {
@@ -428,6 +419,10 @@ body[data-state="detail"] .head {
 }
 
 .projects--list .proj {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 1;
   opacity: 0;
   visibility: hidden;
@@ -436,12 +431,25 @@ body[data-state="detail"] .head {
     var(--project-start-x, 0px),
     var(--project-start-y, 0px)
   );
-  translate: var(--pointer-shift-x, 0px) var(--pointer-shift-y, 0px);
+  translate:
+    var(--pointer-shift-x, 0px)
+    calc(var(--project-wheel-y, 0px) + var(--pointer-shift-y, 0px));
   transition:
     opacity 0.45s ease,
     transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    translate 0.18s ease-out,
+    translate 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0s linear 0.55s;
+}
+
+.projects--list .proj.is-wheel-hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+
+.projects--list .proj.is-wheel-resetting {
+  transition: none !important;
 }
 
 .projects--list.is-preparing .proj {
@@ -449,6 +457,7 @@ body[data-state="detail"] .head {
 }
 
 .projects--list.is-entering .proj--active {
+  z-index: 3;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -674,6 +683,14 @@ body[data-state="detail"] .projects--detail .proj:nth-child(3) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .projects--list {
+    transition: none;
+  }
+
+  .project-preview {
+    transition: none;
+  }
+
   body[data-state="detail"] .head,
   body[data-state="detail"] .projects--detail,
   body[data-state="detail"] .projects--detail .proj,
